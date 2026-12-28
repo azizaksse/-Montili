@@ -7,7 +7,7 @@ import {Phone, SilentVideo} from '../components/Phone';
 const pictures: ReactNode[] = [
   <div className="relative h-full w-full">
     <div className="absolute inset-x-[14%] bottom-0 h-[62%] rounded-t-[22px] bg-[#262624]" />
-    <div className="bob absolute top-3 left-1/2 -ml-12 grid h-24 w-24 place-items-center rounded-[28px] bg-white shadow-phone"><img src="/logo/montili_icon.png" alt="" width={64} height={64} loading="lazy" /></div>
+    <div className="bob absolute top-3 left-1/2 -ml-12 grid h-24 w-24 place-items-center rounded-[28px] bg-white shadow-phone"><img src="/logo/icon.png" alt="" width={74} height={74} loading="lazy" /></div>
   </div>,
   <div className="grid h-full place-items-center">
     <div className="flex w-[88%] items-center gap-3 rounded-[22px] bg-white p-3 ps-4 shadow-soft"><span className="flex-1 text-[15px] leading-snug">{demo.prompt}</span><span className="grid h-10 w-10 shrink-0 place-items-center rounded-[13px] bg-[#D97757] p-2.5 text-white"><Up /></span></div>

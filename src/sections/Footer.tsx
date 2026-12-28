@@ -9,7 +9,7 @@ export const Footer = () => (
     <div className="wrap">
       <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-[1.6fr_1fr_1fr] md:gap-10">
         <div className="col-span-2 grid content-start justify-items-start gap-6 md:col-span-1">
-          <img src="/logo/montili_logo_dark.png" alt="Montili مونتيلي" width={210} height={85} loading="lazy" />
+          <img src="/logo/logo-dark.png" alt="Montili مونتيلي" width={228} height={80} loading="lazy" />
           <p className="max-w-[340px] text-white/75">{footer.text}</p>
           <Button look="yellow" />
         </div>
