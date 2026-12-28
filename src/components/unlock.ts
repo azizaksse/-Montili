@@ -1,6 +1,6 @@
 /* The site holds only a locked copy of the product. A customer's code opens it here, in their browser.
    Codes are made by product/codes.ps1; they are never stored on the site. */
-type Keys = {salt: string; rounds: number; size: number; keys: Record<string, string>};
+type Keys = {salt: string; rounds: number; size: number; parts: number; keys: Record<string, string>};
 const bytes = (b64: string) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
 const open = async (raw: Uint8Array<ArrayBuffer>, data: Uint8Array<ArrayBuffer>) => {
   const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -19,17 +19,19 @@ export const unlock = async (code: string, progress: (part: number) => void): Pr
   const slot = k.keys[[...d.subarray(0, 16)].map((b) => b.toString(16).padStart(2, '0')).join('').toUpperCase()];
   if (!slot) throw new WrongCode();
   const master = new Uint8Array(await open(d.slice(16), bytes(slot)));
-  const file = await fetch('/download/montili.bin', {cache: 'no-cache'});
-  if (!file.ok || !file.body) throw new Error('file');
   const all = new Uint8Array(k.size);
-  const reader = file.body.getReader();
   let at = 0;
-  for (;;) {
-    const {done, value} = await reader.read();
-    if (done) break;
-    all.set(value, at);
-    at += value.length;
-    progress(at / k.size);
+  for (let i = 0; i < k.parts; i++) {
+    const file = await fetch(`/download/montili-${i}.bin`, {cache: 'no-cache'});
+    if (!file.ok || !file.body) throw new Error('file');
+    const reader = file.body.getReader();
+    for (;;) {
+      const {done, value} = await reader.read();
+      if (done) break;
+      all.set(value, at);
+      at += value.length;
+      progress(at / k.size);
+    }
   }
   if (at !== k.size) throw new Error('cut');
   return new Blob([await open(master, all)], {type: 'application/octet-stream'});
